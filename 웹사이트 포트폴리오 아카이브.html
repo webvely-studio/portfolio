@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PORTFOLIO ARCHIVE — 웹사이트 제작 포트폴리오</title>
+
+  <!-- Pretendard 웹폰트 CDN -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Pretendard Variable"', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            surface: '#F9FAFB',
+            ink: '#111827',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#F9FAFB] text-[#111827] font-sans antialiased selection:bg-gray-900 selection:text-white min-h-screen flex flex-col">
+
+  <!-- =====================================================================
+       1. HEADER / HERO SECTION
+       브랜드명, 한 줄 소개, 문의 버튼(이메일 / 카카오톡)을 수정할 수 있습니다.
+  ===================================================================== -->
+  <header class="bg-white border-b border-gray-200/80">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+        <!-- 브랜드 타이틀 & 소개 -->
+        <div class="space-y-3 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gray-100 text-gray-600 text-xs font-medium tracking-wide">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            WEB DESIGN &amp; DEVELOPMENT
+          </div>
+          <!-- 👇 스튜디오/브랜드 이름으로 변경하세요 -->
+          <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-[#111827]">
+            PORTFOLIO ARCHIVE
+          </h1>
+          <!-- 👇 한 줄 소개 문구를 변경하세요 -->
+          <p class="text-sm sm:text-base text-gray-500 leading-relaxed">
+            브랜드의 가치를 높이는 반응형 웹사이트를 제작합니다.
+          </p>
+        </div>
+
+        <!-- 문의 액션 버튼 -->
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- 👇 본인 이메일 주소로 변경하세요 (mailto:본인이메일) -->
+          <a
+            href="mailto:hello@example.com"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#111827] text-white text-sm font-medium hover:bg-gray-800 active:scale-[0.98] transition-all shadow-sm"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+            </svg>
+            이메일 문의
+          </a>
+
+          <!-- 👇 카카오톡 오픈채팅방 또는 채널 URL로 변경하세요 -->
+          <a
+            href="https://open.kakao.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white text-[#111827] border border-gray-200 text-sm font-medium hover:bg-gray-50 hover:border-gray-300 active:scale-[0.98] transition-all shadow-sm"
+          >
+            <svg class="w-4 h-4 text-[#111827]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3C6.477 3 2 6.463 2 10.733c0 2.758 1.848 5.176 4.623 6.53-.153.544-.987 3.505-1.02 3.733 0 0-.02.167.088.232.108.065.235.015.235.015.31-.043 3.597-2.353 4.165-2.752.615.09 1.252.138 1.909.138 5.523 0 10-3.463 10-7.733C22 6.463 17.523 3 12 3z" />
+            </svg>
+            카카오톡 문의
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. MAIN CONTENT: CATEGORY FILTER & PORTFOLIO GRID
+  ===================================================================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-5 sm:px-8 py-10 sm:py-12">
+
+    <!-- 카테고리 필터 바 & 카운트 -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+      <nav
+        id="category-filters"
+        aria-label="포트폴리오 카테고리 필터"
+        class="flex flex-wrap items-center gap-2"
+      >
+        <!-- JavaScript에서 카테고리 버튼이 자동 생성됩니다 -->
+      </nav>
+
+      <p class="text-xs sm:text-sm text-gray-500 font-medium shrink-0">
+        총 <span id="project-count" class="text-[#111827] font-semibold">0</span>개의 프로젝트
+      </p>
+    </div>
+
+    <!-- 포트폴리오 카드 그리드 (모바일 1열 / 태블릿 2열 / 데스크톱 3열) -->
+    <section
+      id="portfolio-grid"
+      aria-label="제작 웹사이트 목록"
+      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 transition-opacity duration-200"
+    >
+      <!-- JavaScript에서 PORTFOLIO_LIST 데이터가 카드로 렌더링됩니다 -->
+    </section>
+
+    <!-- 해당 카테고리에 항목이 없을 때 표시되는 빈 상태 -->
+    <div id="empty-state" class="hidden py-20 text-center">
+      <p class="text-gray-400 text-sm">선택하신 카테고리에 등록된 프로젝트가 없습니다.</p>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       3. FOOTER
+  ===================================================================== -->
+  <footer class="border-t border-gray-200/80 bg-white mt-12">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-gray-500">
+      <p>&copy; <span id="current-year"></span> PORTFOLIO ARCHIVE. All rights reserved.</p>
+      <div class="flex items-center gap-5">
+        <a href="mailto:hello@example.com" class="hover:text-[#111827] transition-colors">hello@example.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       4. JAVASCRIPT: PORTFOLIO DATA & INTERACTION
+  ===================================================================== -->
+  <script>
+    /**
+     * ===================================================================
+     * [포트폴리오 데이터 설정]
+     * 아래 PORTFOLIO_LIST 배열에 제작하신 사이트 정보를 추가/수정하세요.
+     * - title       : 프로젝트(사이트) 이름
+     * - category    : 카테고리 ("브랜드·기업", "쇼핑몰", "병원·클리닉", "스테이·공간", "랜딩페이지")
+     * - description : 한 줄 설명
+     * - image       : 메인 썸네일 이미지 경로 (예: "./images/site1.jpg" 또는 이미지 URL)
+     * - url         : 클릭 시 이동할 실제 웹사이트 주소 (https://...)
+     * ===================================================================
+     */
+    const PORTFOLIO_LIST = [
+      {
+        title: "모노 아키텍처 스튜디오",
+        category: "브랜드·기업",
+        description: "건축 설계 사무소 반응형 브랜드 웹사이트 기획 및 디자인",
+        image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
+        url: "https://example.com/mono-architecture"
+      },
+      {
+        title: "오브제 리빙 스토어",
+        category: "쇼핑몰",
+        description: "미니멀 라이프스타일 편집숍 자사몰 UI/UX 구축",
+        image: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=80",
+        url: "https://example.com/objet-living"
+      },
+      {
+        title: "서울 더맑은 피부과",
+        category: "병원·클리닉",
+        description: "프리미엄 피부과 의원 진료 안내 및 온라인 예약 웹사이트",
+        image: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80",
+        url: "https://example.com/clear-clinic"
+      },
+      {
+        title: "스테이 윤슬 제주",
+        category: "스테이·공간",
+        description: "제주 독채 감성 숙소 소개 및 실시간 예약 연동 홈페이지",
+        image: "https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?auto=format&fit=crop&w=1200&q=80",
+        url: "https://example.com/stay-yunseul"
+      },
+      {
+        title: "플로우 AI 워크스페이스",
+        category: "랜딩페이지",
+        description: "B2B SaaS 제품 출시 프로모션 및 사전 신청 랜딩페이지",
+        image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80",
+        url: "https://example.com/flow-ai"
+      },
+      {
+        title: "아뜰리에 누아르 로스터리",
+        category: "브랜드·기업",
+        description: "스페셜티 커피 브랜드 스토리텔링 및 매장 안내 웹사이트",
+        image: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80",
+        url: "https://example.com/atelier-noir"
+      }
+    ];
+
+    // 필터에 표시할 카테고리 목록
+    const CATEGORIES = [
+      "전체",
+      "브랜드·기업",
+      "쇼핑몰",
+      "병원·클리닉",
+      "스테이·공간",
+      "랜딩페이지"
+    ];
+
+    // 현재 선택된 카테고리 상태
+    let activeCategory = "전체";
+
+    // DOM 요소 참조
+    const filterContainer = document.getElementById("category-filters");
+    const gridContainer = document.getElementById("portfolio-grid");
+    const countElement = document.getElementById("project-count");
+    const emptyState = document.getElementById("empty-state");
+    const yearElement = document.getElementById("current-year");
+
+    /**
+     * 카테고리 필터 버튼 렌더링
+     */
+    function renderFilters() {
+      filterContainer.innerHTML = CATEGORIES.map((category) => {
+        const isActive = category === activeCategory;
+        const baseClass =
+          "px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer select-none";
+        const activeClass = isActive
+          ? "bg-[#111827] text-white shadow-sm"
+          : "bg-white text-gray-600 border border-gray-200/90 hover:border-gray-300 hover:text-[#111827]";
+
+        return `
+          <button
+            type="button"
+            data-category="${category}"
+            class="${baseClass} ${activeClass}"
+            aria-pressed="${isActive}"
+          >
+            ${category}
+          </button>
+        `;
+      }).join("");
+
+      // 클릭 이벤트 바인딩
+      filterContainer.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const selected = btn.getAttribute("data-category");
+          if (selected === activeCategory) return;
+          activeCategory = selected;
+          renderFilters();
+          renderPortfolio(true);
+        });
+      });
+    }
+
+    /**
+     * 포트폴리오 카드 그리드 렌더링
+     * @param {boolean} animate - 필터 전환 시 부드러운 페이드 효과 적용 여부
+     */
+    function renderPortfolio(animate = false) {
+      const filtered =
+        activeCategory === "전체"
+          ? PORTFOLIO_LIST
+          : PORTFOLIO_LIST.filter((item) => item.category === activeCategory);
+
+      // 프로젝트 개수 업데이트
+      countElement.textContent = filtered.length;
+
+      const updateDOM = () => {
+        if (filtered.length === 0) {
+          gridContainer.innerHTML = "";
+          emptyState.classList.remove("hidden");
+          return;
+        }
+
+        emptyState.classList.add("hidden");
+
+        gridContainer.innerHTML = filtered
+          .map((item) => {
+            const fallbackImg = `https://placehold.co/800x500/f3f4f6/6b7280?text=${encodeURIComponent(item.title)}`;
+            return `
+              <a
+                href="${item.url}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group flex flex-col bg-white rounded-2xl border border-gray-200/80 overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:shadow-[0_14px_30px_-10px_rgba(17,24,39,0.12)] hover:-translate-y-1 hover:border-gray-300/80 transition-all duration-300"
+              >
+                <!-- 16:10 썸네일 영역 -->
+                <div class="relative aspect-[16/10] w-full overflow-hidden bg-gray-100">
+                  <img
+                    src="${item.image}"
+                    alt="${item.title} 메인 화면 미리보기"
+                    loading="lazy"
+                    onerror="this.onerror=null; this.src='${fallbackImg}';"
+                    class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
+                  />
+                  <!-- 호버 시 부드러운 어두운 오버레이 -->
+                  <div class="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors duration-300"></div>
+
+                  <!-- 호버 시 나타나는 '사이트 방문 ↗' 배지 -->
+                  <span
+                    class="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-sm text-[#111827] text-xs font-semibold shadow-md opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300"
+                  >
+                    사이트 방문 ↗
+                  </span>
+                </div>
+
+                <!-- 카드 본문 -->
+                <div class="p-5 flex-1 flex flex-col">
+                  <div class="mb-2.5">
+                    <span class="inline-block px-2.5 py-0.5 rounded-md bg-gray-100 text-gray-600 text-[11px] font-medium">
+                      ${item.category}
+                    </span>
+                  </div>
+                  <h2 class="text-base sm:text-[17px] font-semibold text-[#111827] group-hover:text-black transition-colors line-clamp-1">
+                    ${item.title}
+                  </h2>
+                  <p class="mt-1.5 text-xs sm:text-sm text-gray-500 leading-relaxed line-clamp-1">
+                    ${item.description}
+                  </p>
+                </div>
+              </a>
+            `;
+          })
+          .join("");
+      };
+
+      if (animate) {
+        gridContainer.classList.add("opacity-0");
+        setTimeout(() => {
+          updateDOM();
+          gridContainer.classList.remove("opacity-0");
+        }, 140);
+      } else {
+        updateDOM();
+      }
+    }
+
+    // 초기화
+    window.addEventListener("DOMContentLoaded", () => {
+      try {
+        yearElement.textContent = new Date().getFullYear();
+        renderFilters();
+        renderPortfolio(false);
+      } catch (error) {
+        console.error("포트폴리오 초기화 중 오류가 발생했습니다:", error);
+      }
+    });
+  </script>
+</body>
+</html>
